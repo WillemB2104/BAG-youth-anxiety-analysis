@@ -1,70 +1,88 @@
-# Brain Age Examinations in Youth Anxiety Disorders  
-**Author:** Willem Bruin
+# Bruin-2026-NMH
 
----
+Code accompanying the following publication:
+
+> Bruin, W.B., et al. (2026). **Brain age in youth anxiety disorders: an ENIGMA Anxiety mega-analysis of 4,312 individuals worldwide.** *Nature Mental Health*. https://doi.org/10.1038/s44220-026-00764-9
 
 ## Overview
 
-This repository contains two main components for brain age estimation and analysis based on FreeSurfer (FS)-derived MRI data:
+This repository contains the analysis code for the brain age analyses reported in the manuscript. The study estimated brain age from FreeSurfer-derived structural MRI measures in youth with and without anxiety disorders from the ENIGMA-Anxiety working group, and compared the resulting brain age gap (BAG) between groups.
 
-1. **Python Jupyter Notebook**  
-   Applies the **MCCQRNN** model to estimate brain age with uncertainty adjustment using FreeSurfer features.
+There are two parts:
 
-2. **R Analysis Script**  
-   Processes the model outputs to compute Brain Age Gap (BAG) metrics, perform group-level statistical analyses, and generate visualizations.
+1. **Python notebook**: applies the **MCCQRNN** model to estimate brain age, with an uncertainty adjustment, from FreeSurfer features.
+2. **R analysis script**: takes the model outputs, computes brain age gap metrics, runs the group-level statistical analyses and makes the figures.
 
----
+## Repository contents
 
-## Python Notebook: MCCQRNN Brain Age Modeling
+```
+Python/
+  enigma_mccqrnn.ipynb               brain age modelling (MCCQRNN)
+  Scripts/MCCQRNN_Regressor.py       the MCCQRNN model version used here
+  Scripts/CustomCV.py                cross-validation
+  Scripts/MICE_IterativeImputer.py   imputation of missing features
+  Scripts/helper_functions.py
+R/
+  main.R                             statistical analyses and figures
+  scripts/lme_helper_functions.R     linear mixed-effects models
+  scripts/exclude_subjects_with_missing_features.R
+  scripts/brain_age_mapping_NAKO_LME4.R
+```
 
-This notebook performs the following:
+## Python notebook: MCCQRNN brain age modelling
 
-* Prepares FreeSurfer-derived MRI features from the ENIGMA-ANXIETY working group  
-* Trains the MCCQRNN model on healthy controls using cross-validation  
-* Applies the trained model to unseen patient data  
-* Computes uncertainty-adjusted Brain Age Gap (BAG) scores  
-* Generates plots for model performance  
-* Conducts occlusion sensitivity mapping to identify brain regions contributing to predictions  
+The notebook:
 
-**Model reference:**  
-Hahn et al. (2022). *An uncertainty-aware, shareable, and transparent neural network architecture for brain-age modeling.* Science Advances, 8(1), eabg9471.  
-[https://www.science.org/doi/10.1126/sciadv.abg9471](https://www.science.org/doi/10.1126/sciadv.abg9471)  
+* prepares FreeSurfer-derived MRI features from the ENIGMA-Anxiety working group;
+* trains the MCCQRNN model on healthy controls using cross-validation;
+* applies the trained model to unseen patient data;
+* computes uncertainty-adjusted brain age gap (BAG) scores;
+* plots model performance;
+* runs occlusion sensitivity mapping to identify the brain regions that contribute to the predictions.
 
-**Source code for MCCQRNN:**  
-[https://github.com/wwu-mmll/uncertainty-brain-age](https://github.com/wwu-mmll/uncertainty-brain-age)  
+**Model reference:**
+Hahn et al. (2022). *An uncertainty-aware, shareable, and transparent neural network architecture for brain-age modeling.* Science Advances, 8(1), eabg9471.
+https://doi.org/10.1126/sciadv.abg9471
 
-The MCCQRNN model version used here is included in `/Scripts/MCCQRNN_Regressor.py`.
+**Source code for MCCQRNN:** https://github.com/wwu-mmll/uncertainty-brain-age
+The MCCQRNN model version used here is included in `Python/Scripts/MCCQRNN_Regressor.py`.
 
----
+## R script: statistical analyses
 
-## R Script: Statistical Analyses
+`R/main.R` takes the Python outputs as input and:
 
-This script takes the Python-generated outputs as input and performs:
-
-* Loading and preprocessing of input data (FreeSurfer morphometric measures + MCCQRNN predictions + clinical/demographic variables)  
-* Linear mixed-effects models for group comparisons  
-* Transdiagnostic and subgroup analyses  
-* Testing clinical associations within patient groups  
-* Occlusion sensitivity mapping to highlight region-specific contributions to BAG estimations  
-
----
+* loads and preprocesses the data (FreeSurfer morphometric measures, MCCQRNN predictions, clinical and demographic variables);
+* fits linear mixed-effects models for group comparisons;
+* runs the transdiagnostic and subgroup analyses;
+* tests clinical associations within patient groups;
+* maps occlusion sensitivity results to show region-specific contributions to the BAG estimates.
 
 ## Workflow
 
-1. **Run the Python notebook** to train/apply the MCCQRNN model and generate brain age estimates with uncertainty adjustment and occlusion sensitivity data.  
-2. **Run the R script** using the Python outputs to perform statistical analyses, visualize results, and interpret region-specific effects through occlusion sensitivity mapping.  
-
----
+1. **Run the Python notebook** to train and apply the MCCQRNN model, producing brain age estimates with uncertainty adjustment and occlusion sensitivity data.
+2. **Run the R script** on those outputs for the statistical analyses, figures and region-specific occlusion sensitivity results.
 
 ## Requirements
 
-* Python environment with necessary packages (listed here: [requirements.txt](https://github.com/wwu-mmll/mccqrnn_docker/blob/main/docker/requirements.txt))  
-* R environment with required packages (listed in main.R) for mixed-effects modeling and plotting  
+* Python environment with the packages listed in the MCCQRNN Docker [requirements.txt](https://github.com/wwu-mmll/mccqrnn_docker/blob/main/docker/requirements.txt)
+* R environment with the packages loaded in `R/main.R`, for mixed-effects modelling and plotting
 
----
+## Data availability
+
+The data used in this study are subject to ENIGMA Consortium data-sharing agreements and cannot be distributed through this repository. See the publication for details regarding data availability.
+
+## Citation
+
+If you use this code, please cite:
+
+Bruin, W.B., et al. (2026). *Brain age in youth anxiety disorders: an ENIGMA Anxiety mega-analysis of 4,312 individuals worldwide.* Nature Mental Health. https://doi.org/10.1038/s44220-026-00764-9
+
+Please also cite Hahn et al. (2022) for the MCCQRNN model.
+
+## Licence
+
+See [LICENSE.TXT](LICENSE.TXT).
 
 ## Contact
 
 For questions or collaboration, please contact Willem Bruin.
-
----
